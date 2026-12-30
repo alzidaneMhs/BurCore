@@ -1,0 +1,19 @@
+base {
+    archivesName = 'BurCoreExample'
+}
+
+dependencies {
+    // compileOnly: the classes come from the BurCore plugin and must not end up in this jar.
+    compileOnly project(':api')
+}
+
+// The tests here have no BurCore on their class path at all, like a server without it. How the example works with
+// BurCore is tested in the module "plugin".
+test {
+    // The plugin comes from its jar, not from here.
+    classpath -= sourceSets.main.output
+    def example = tasks.named('jar').flatMap { it.archiveFile }
+    inputs.file(example)
+    def path = example.map { it.asFile.path }
+    jvmArgumentProviders.add({ ["-Dburcore.example=${path.get()}".toString()] } as CommandLineArgumentProvider)
+}

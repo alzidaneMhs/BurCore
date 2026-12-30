@@ -1,0 +1,144 @@
+public abstract interface io.github.azenenen.burcore.api.BurCoreApi
+  public abstract io.github.azenenen.burcore.api.damage.DamageModifiers io.github.azenenen.burcore.api.BurCoreApi.damage()
+  public abstract io.github.azenenen.burcore.api.integration.Integrations io.github.azenenen.burcore.api.BurCoreApi.integrations()
+  public abstract io.github.azenenen.burcore.api.version.ApiVersion io.github.azenenen.burcore.api.BurCoreApi.version()
+  public static final java.lang.String io.github.azenenen.burcore.api.BurCoreApi.API_VERSION = "1.0.0"
+public final class io.github.azenenen.burcore.api.BurKeys
+  public static org.bukkit.NamespacedKey io.github.azenenen.burcore.api.BurKeys.of(java.lang.String,java.lang.String)
+  public static org.bukkit.NamespacedKey io.github.azenenen.burcore.api.BurKeys.parse(java.lang.String)
+public abstract interface io.github.azenenen.burcore.api.damage.DamageContext
+  public abstract double io.github.azenenen.burcore.api.damage.DamageContext.baseDamage()
+  public abstract java.time.Instant io.github.azenenen.burcore.api.damage.DamageContext.time()
+  public abstract java.util.Optional<java.util.UUID> io.github.azenenen.burcore.api.damage.DamageContext.attacker()
+  public abstract java.util.Optional<org.bukkit.NamespacedKey> io.github.azenenen.burcore.api.damage.DamageContext.boss()
+  public abstract java.util.Optional<org.bukkit.NamespacedKey> io.github.azenenen.burcore.api.damage.DamageContext.path()
+  public abstract java.util.Optional<org.bukkit.NamespacedKey> io.github.azenenen.burcore.api.damage.DamageContext.victimPath()
+  public abstract java.util.Optional<org.bukkit.NamespacedKey> io.github.azenenen.burcore.api.damage.DamageContext.weapon()
+  public abstract java.util.OptionalInt io.github.azenenen.burcore.api.damage.DamageContext.pathTier()
+  public abstract java.util.OptionalInt io.github.azenenen.burcore.api.damage.DamageContext.victimPathTier()
+  public abstract java.util.Set<java.lang.String> io.github.azenenen.burcore.api.damage.DamageContext.tags()
+  public abstract java.util.Set<org.bukkit.NamespacedKey> io.github.azenenen.burcore.api.damage.DamageContext.enchantments()
+  public abstract java.util.UUID io.github.azenenen.burcore.api.damage.DamageContext.victim()
+  public abstract long io.github.azenenen.burcore.api.damage.DamageContext.id()
+  public abstract org.bukkit.event.entity.EntityDamageEvent$DamageCause io.github.azenenen.burcore.api.damage.DamageContext.cause()
+public abstract interface io.github.azenenen.burcore.api.damage.DamageContributor
+  public abstract io.github.azenenen.burcore.api.damage.DamageStage io.github.azenenen.burcore.api.damage.DamageContributor.stage()
+  public abstract java.util.Collection<io.github.azenenen.burcore.api.damage.DamageModifier> io.github.azenenen.burcore.api.damage.DamageContributor.modifiers(io.github.azenenen.burcore.api.damage.DamageScene,io.github.azenenen.burcore.api.damage.DamageContext)
+  public default void io.github.azenenen.burcore.api.damage.DamageContributor.describe(io.github.azenenen.burcore.api.damage.DamageScene,io.github.azenenen.burcore.api.damage.DamageDetails)
+public abstract interface io.github.azenenen.burcore.api.damage.DamageDetails
+  public abstract void io.github.azenenen.burcore.api.damage.DamageDetails.boss(org.bukkit.NamespacedKey)
+  public abstract void io.github.azenenen.burcore.api.damage.DamageDetails.enchantment(org.bukkit.NamespacedKey)
+  public abstract void io.github.azenenen.burcore.api.damage.DamageDetails.path(org.bukkit.NamespacedKey,int)
+  public abstract void io.github.azenenen.burcore.api.damage.DamageDetails.tag(java.lang.String)
+  public abstract void io.github.azenenen.burcore.api.damage.DamageDetails.victimPath(org.bukkit.NamespacedKey,int)
+  public abstract void io.github.azenenen.burcore.api.damage.DamageDetails.weapon(org.bukkit.NamespacedKey)
+public final class io.github.azenenen.burcore.api.damage.DamageModifier
+  public double io.github.azenenen.burcore.api.damage.DamageModifier.value()
+  public int io.github.azenenen.burcore.api.damage.DamageModifier.priority()
+  public io.github.azenenen.burcore.api.damage.DamageModifier io.github.azenenen.burcore.api.damage.DamageModifier.because(java.lang.String)
+  public io.github.azenenen.burcore.api.damage.DamageModifier io.github.azenenen.burcore.api.damage.DamageModifier.onlyWith(java.lang.String...)
+  public io.github.azenenen.burcore.api.damage.DamageModifier io.github.azenenen.burcore.api.damage.DamageModifier.withPriority(int)
+  public io.github.azenenen.burcore.api.damage.DamageOperation io.github.azenenen.burcore.api.damage.DamageModifier.operation()
+  public java.lang.String io.github.azenenen.burcore.api.damage.DamageModifier.explanation()
+  public java.lang.String io.github.azenenen.burcore.api.damage.DamageModifier.toString()
+  public java.util.Set<java.lang.String> io.github.azenenen.burcore.api.damage.DamageModifier.requiredTags()
+  public org.bukkit.NamespacedKey io.github.azenenen.burcore.api.damage.DamageModifier.id()
+  public static final double io.github.azenenen.burcore.api.damage.DamageModifier.MAX_VALUE = "1000000.0"
+  public static io.github.azenenen.burcore.api.damage.DamageModifier io.github.azenenen.burcore.api.damage.DamageModifier.of(org.bukkit.NamespacedKey,io.github.azenenen.burcore.api.damage.DamageOperation,double)
+public abstract interface io.github.azenenen.burcore.api.damage.DamageModifiers
+  public abstract void io.github.azenenen.burcore.api.damage.DamageModifiers.register(org.bukkit.plugin.Plugin,io.github.azenenen.burcore.api.damage.DamageContributor)
+  public abstract void io.github.azenenen.burcore.api.damage.DamageModifiers.unregister(io.github.azenenen.burcore.api.damage.DamageContributor)
+public final enum io.github.azenenen.burcore.api.damage.DamageOperation
+  public static final io.github.azenenen.burcore.api.damage.DamageOperation io.github.azenenen.burcore.api.damage.DamageOperation.ADD
+  public static final io.github.azenenen.burcore.api.damage.DamageOperation io.github.azenenen.burcore.api.damage.DamageOperation.MULTIPLY_BASE
+  public static final io.github.azenenen.burcore.api.damage.DamageOperation io.github.azenenen.burcore.api.damage.DamageOperation.MULTIPLY_TOTAL
+  public static final io.github.azenenen.burcore.api.damage.DamageOperation io.github.azenenen.burcore.api.damage.DamageOperation.SET_BASE
+  public static io.github.azenenen.burcore.api.damage.DamageOperation io.github.azenenen.burcore.api.damage.DamageOperation.valueOf(java.lang.String)
+  public static io.github.azenenen.burcore.api.damage.DamageOperation[] io.github.azenenen.burcore.api.damage.DamageOperation.values()
+public abstract interface io.github.azenenen.burcore.api.damage.DamageScene
+  public abstract java.util.Optional<org.bukkit.entity.Entity> io.github.azenenen.burcore.api.damage.DamageScene.attacker()
+  public abstract java.util.Optional<org.bukkit.inventory.ItemStack> io.github.azenenen.burcore.api.damage.DamageScene.weapon()
+  public abstract org.bukkit.damage.DamageSource io.github.azenenen.burcore.api.damage.DamageScene.source()
+  public abstract org.bukkit.entity.LivingEntity io.github.azenenen.burcore.api.damage.DamageScene.victim()
+public final enum io.github.azenenen.burcore.api.damage.DamageStage
+  public static final io.github.azenenen.burcore.api.damage.DamageStage io.github.azenenen.burcore.api.damage.DamageStage.ENCHANTMENT
+  public static final io.github.azenenen.burcore.api.damage.DamageStage io.github.azenenen.burcore.api.damage.DamageStage.PLAYER
+  public static final io.github.azenenen.burcore.api.damage.DamageStage io.github.azenenen.burcore.api.damage.DamageStage.TARGET
+  public static final io.github.azenenen.burcore.api.damage.DamageStage io.github.azenenen.burcore.api.damage.DamageStage.WEAPON
+  public static io.github.azenenen.burcore.api.damage.DamageStage io.github.azenenen.burcore.api.damage.DamageStage.valueOf(java.lang.String)
+  public static io.github.azenenen.burcore.api.damage.DamageStage[] io.github.azenenen.burcore.api.damage.DamageStage.values()
+public final class io.github.azenenen.burcore.api.damage.DamageTags
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.BOSS = "boss"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.ENVIRONMENTAL = "environmental"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.FIRE = "fire"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.FROST = "frost"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.LIGHTNING = "lightning"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.MAGIC = "magic"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.MELEE = "melee"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.PHYSICAL = "physical"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.PROJECTILE = "projectile"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.SWING = "swing"
+  public static final java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.VOID = "void"
+  public static java.lang.String io.github.azenenen.burcore.api.damage.DamageTags.validate(java.lang.String)
+public final class io.github.azenenen.burcore.api.integration.IntegrationChangeEvent
+  public io.github.azenenen.burcore.api.integration.IntegrationChangeEvent(io.github.azenenen.burcore.api.integration.IntegrationStatus,io.github.azenenen.burcore.api.integration.IntegrationStatus)
+  public io.github.azenenen.burcore.api.integration.IntegrationStatus io.github.azenenen.burcore.api.integration.IntegrationChangeEvent.getCurrent()
+  public io.github.azenenen.burcore.api.integration.IntegrationStatus io.github.azenenen.burcore.api.integration.IntegrationChangeEvent.getPrevious()
+  public org.bukkit.event.HandlerList io.github.azenenen.burcore.api.integration.IntegrationChangeEvent.getHandlers()
+  public static org.bukkit.event.HandlerList io.github.azenenen.burcore.api.integration.IntegrationChangeEvent.getHandlerList()
+public final enum io.github.azenenen.burcore.api.integration.IntegrationState
+  public static final io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.API_INCOMPATIBLE
+  public static final io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.AVAILABLE
+  public static final io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.DISABLED
+  public static final io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.NOT_ENABLED
+  public static final io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.NOT_INSTALLED
+  public static final io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.SERVICE_MISSING
+  public static io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationState.valueOf(java.lang.String)
+  public static io.github.azenenen.burcore.api.integration.IntegrationState[] io.github.azenenen.burcore.api.integration.IntegrationState.values()
+public final record io.github.azenenen.burcore.api.integration.IntegrationStatus
+  public final boolean io.github.azenenen.burcore.api.integration.IntegrationStatus.equals(java.lang.Object)
+  public final int io.github.azenenen.burcore.api.integration.IntegrationStatus.hashCode()
+  public final java.lang.String io.github.azenenen.burcore.api.integration.IntegrationStatus.toString()
+  public io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.IntegrationStatus.state()
+  public io.github.azenenen.burcore.api.integration.IntegrationStatus(java.lang.String,java.lang.String,java.util.Optional<java.lang.String>,java.util.Optional<io.github.azenenen.burcore.api.version.ApiVersion>,io.github.azenenen.burcore.api.integration.IntegrationState,java.lang.String)
+  public java.lang.String io.github.azenenen.burcore.api.integration.IntegrationStatus.id()
+  public java.lang.String io.github.azenenen.burcore.api.integration.IntegrationStatus.plugin()
+  public java.lang.String io.github.azenenen.burcore.api.integration.IntegrationStatus.reason()
+  public java.util.Optional<io.github.azenenen.burcore.api.version.ApiVersion> io.github.azenenen.burcore.api.integration.IntegrationStatus.apiVersion()
+  public java.util.Optional<java.lang.String> io.github.azenenen.burcore.api.integration.IntegrationStatus.pluginVersion()
+public abstract interface io.github.azenenen.burcore.api.integration.Integrations
+  public abstract <T> io.github.azenenen.burcore.api.integration.ServiceHandle<T> io.github.azenenen.burcore.api.integration.Integrations.handle(java.lang.String,java.lang.Class<T>,io.github.azenenen.burcore.api.version.ApiVersion)
+  public abstract io.github.azenenen.burcore.api.integration.IntegrationStatus io.github.azenenen.burcore.api.integration.Integrations.status(java.lang.String)
+  public abstract java.util.Collection<io.github.azenenen.burcore.api.integration.IntegrationStatus> io.github.azenenen.burcore.api.integration.Integrations.all()
+  public abstract void io.github.azenenen.burcore.api.integration.Integrations.announce(org.bukkit.plugin.Plugin,java.lang.Class<?>,io.github.azenenen.burcore.api.version.ApiVersion,io.github.azenenen.burcore.api.version.ApiVersion)
+public abstract interface io.github.azenenen.burcore.api.integration.ServiceHandle<T>
+  public abstract io.github.azenenen.burcore.api.integration.IntegrationState io.github.azenenen.burcore.api.integration.ServiceHandle.state()
+  public abstract java.lang.String io.github.azenenen.burcore.api.integration.ServiceHandle.reason()
+  public abstract java.util.Optional<T> io.github.azenenen.burcore.api.integration.ServiceHandle.get()
+public final record io.github.azenenen.burcore.api.player.PlayerSnapshot
+  public boolean io.github.azenenen.burcore.api.player.PlayerSnapshot.online()
+  public double io.github.azenenen.burcore.api.player.PlayerSnapshot.x()
+  public double io.github.azenenen.burcore.api.player.PlayerSnapshot.y()
+  public double io.github.azenenen.burcore.api.player.PlayerSnapshot.z()
+  public final boolean io.github.azenenen.burcore.api.player.PlayerSnapshot.equals(java.lang.Object)
+  public final int io.github.azenenen.burcore.api.player.PlayerSnapshot.hashCode()
+  public final java.lang.String io.github.azenenen.burcore.api.player.PlayerSnapshot.toString()
+  public float io.github.azenenen.burcore.api.player.PlayerSnapshot.pitch()
+  public float io.github.azenenen.burcore.api.player.PlayerSnapshot.yaw()
+  public io.github.azenenen.burcore.api.player.PlayerSnapshot(java.util.UUID,org.bukkit.NamespacedKey,double,double,double,float,float,org.bukkit.GameMode,boolean,java.time.Instant)
+  public java.time.Instant io.github.azenenen.burcore.api.player.PlayerSnapshot.takenAt()
+  public java.util.UUID io.github.azenenen.burcore.api.player.PlayerSnapshot.player()
+  public org.bukkit.GameMode io.github.azenenen.burcore.api.player.PlayerSnapshot.gameMode()
+  public org.bukkit.NamespacedKey io.github.azenenen.burcore.api.player.PlayerSnapshot.world()
+  public static io.github.azenenen.burcore.api.player.PlayerSnapshot io.github.azenenen.burcore.api.player.PlayerSnapshot.of(org.bukkit.entity.Player)
+public final record io.github.azenenen.burcore.api.version.ApiVersion
+  public boolean io.github.azenenen.burcore.api.version.ApiVersion.supports(io.github.azenenen.burcore.api.version.ApiVersion)
+  public final boolean io.github.azenenen.burcore.api.version.ApiVersion.equals(java.lang.Object)
+  public final int io.github.azenenen.burcore.api.version.ApiVersion.hashCode()
+  public int io.github.azenenen.burcore.api.version.ApiVersion.compareTo(io.github.azenenen.burcore.api.version.ApiVersion)
+  public int io.github.azenenen.burcore.api.version.ApiVersion.major()
+  public int io.github.azenenen.burcore.api.version.ApiVersion.minor()
+  public int io.github.azenenen.burcore.api.version.ApiVersion.patch()
+  public io.github.azenenen.burcore.api.version.ApiVersion(int,int,int)
+  public java.lang.String io.github.azenenen.burcore.api.version.ApiVersion.toString()
+  public static io.github.azenenen.burcore.api.version.ApiVersion io.github.azenenen.burcore.api.version.ApiVersion.parse(java.lang.String)

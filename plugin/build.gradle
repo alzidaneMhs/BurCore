@@ -1,0 +1,101 @@
+base {
+    archivesName = 'BurCore'
+}
+
+configurations {
+    bundled {
+        canBeConsumed = false
+        transitive = false
+        attributes {
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_API))
+            attribute(LibraryElements.LIBRARY_ELEMENTS_ATTRIBUTE, objects.named(LibraryElements, LibraryElements.CLASSES))
+        }
+    }
+}
+
+dependencies {
+    implementation project(':api')
+    bundled project(':api')
+}
+
+// The only place where the API classes are packaged. Plugins that use them must not contain a copy.
+jar {
+    from configurations.bundled
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+}
+
+configurations {
+    examplePlugin {
+        canBeConsumed = false
+        transitive = false
+    }
+}
+
+dependencies {
+    examplePlugin project(':example')
+}
+
+// Runs BurCore on a simulated server together with the real jars of the other plugins. Not part of "check",
+// because it needs their builds next to this project.
+sourceSets {
+    ecosystemTest {
+        compileClasspath += sourceSets.main.output + sourceSets.test.output
+        runtimeClasspath += sourceSets.main.output + sourceSets.test.output
+    }
+}
+
+configurations {
+    ecosystemTestImplementation.extendsFrom testImplementation
+    ecosystemTestRuntimeOnly.extendsFrom testRuntimeOnly
+}
+
+def ecosystemJars = ['BurEnchant/build/libs/BurEnchant-0.1.0.jar', 'Akashic/build/libs/Akashic-0.1.0.jar',
+                     'BurPath/build/libs/BurPath-1.0.0.jar'].collect { new File(rootDir.parentFile, it) }
+
+dependencies {
+    // Only for the part of BurPath that has to be simulated. The tests load the jar itself.
+    ecosystemTestCompileOnly files(ecosystemJars.last())
+    // Paper brings its own SQLite driver, which BurPath uses.
+    ecosystemTestRuntimeOnly 'org.xerial:sqlite-jdbc:3.49.1.0'
+}
+
+// The tests load the jars themselves, like a server does.
+abstract class JarArguments implements CommandLineArgumentProvider {
+    @InputFiles
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract ConfigurableFileCollection getCore()
+
+    @InputFiles
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract ConfigurableFileCollection getExample()
+
+    @InputFiles
+    @PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract ConfigurableFileCollection getEcosystem()
+
+    @Override
+    Iterable<String> asArguments() {
+        ["-Dburcore.jar=${core.asPath}", "-Dburcore.example=${example.asPath}",
+         "-Dburcore.ecosystem=${ecosystem.asPath}"].collect { it.toString() }
+    }
+}
+
+tasks.withType(Test).configureEach {
+    def jars = objects.newInstance(JarArguments)
+    jars.core.from(tasks.named('jar'))
+    jars.example.from(configurations.examplePlugin)
+    jvmArgumentProviders.add(jars)
+    if (name == 'ecosystemTest') {
+        jars.ecosystem.from(ecosystemJars)
+    }
+}
+
+tasks.register('ecosystemTest', Test) {
+    description = 'Runs BurCore with the real jars of BurPath, BurEnchant and Akashic on a simulated server.'
+    group = 'verification'
+    testClassesDirs = sourceSets.ecosystemTest.output.classesDirs
+    classpath = sourceSets.ecosystemTest.runtimeClasspath
+    include '**/*Test.class'
+}

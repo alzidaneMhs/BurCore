@@ -1,0 +1,18 @@
+name: BurCore
+version: '${version}'
+main: io.github.azenenen.burcore.internal.BurCorePlugin
+api-version: '1.21.11'
+description: Shared API and integration foundation for the Bur plugins.
+# These plugins do not know BurCore yet. Starting before them puts the damage calculation in front of their
+# checks for deadly damage. A plugin that uses BurCore declares it as a softdepend instead.
+loadbefore: [BurPath, BurEnchant, Akashic]
+
+commands:
+  burcore:
+    description: BurCore commands.
+    usage: /<command> status
+
+permissions:
+  burcore.status:
+    description: See versions and the state of every integration.
+    default: op

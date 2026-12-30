@@ -1,0 +1,8 @@
+burcore:
+  # Writes every damage calculation into the log. Only for finding problems: this is a lot of text in a fight.
+  debug: false
+
+  integrations:
+    # Writes into the log which Bur plugins were found and when that changes.
+    # Problems, such as an incompatible version, are always written.
+    discovery-log: true

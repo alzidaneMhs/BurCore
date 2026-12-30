@@ -1,0 +1,76 @@
+import java.time.Duration
+
+subprojects {
+    apply plugin: 'java-library'
+
+    repositories {
+        mavenCentral()
+        maven {
+            name = 'papermc'
+            url = 'https://repo.papermc.io/repository/maven-public/'
+        }
+    }
+
+    dependencies {
+        compileOnly "io.papermc.paper:paper-api:${paperApiVersion}"
+
+        testImplementation platform("org.junit:junit-bom:${junitVersion}")
+        testImplementation 'org.junit.jupiter:junit-jupiter'
+        testImplementation "io.papermc.paper:paper-api:${paperApiVersion}"
+        testImplementation "org.mockbukkit.mockbukkit:mockbukkit-v1.21:${mockBukkitVersion}"
+        testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        // The version MockBukkit brings in does not support Java 25.
+        testRuntimeOnly "net.bytebuddy:byte-buddy:${byteBuddyVersion}"
+    }
+
+    // Minecraft 1.21.11 servers run on Java 21 or newer.
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 21
+        options.encoding = 'UTF-8'
+        options.compilerArgs.add('-Xlint:all,-processing,-classfile')
+    }
+
+    processResources {
+        def properties = [version: project.version]
+        inputs.properties(properties)
+        filteringCharset = 'UTF-8'
+        filesMatching('plugin.yml') {
+            expand(properties)
+        }
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+        // MockBukkit skips a test that reaches something it does not simulate. Count that as a failure.
+        afterTest { descriptor, result ->
+            if (result.resultType == TestResult.ResultType.SKIPPED) {
+                throw new GradleException("${descriptor.className}.${descriptor.name} was skipped")
+            }
+        }
+        systemProperty 'junit.jupiter.execution.timeout.default', '30s'
+        timeout = Duration.ofMinutes(3)
+    }
+
+    // Recompiles the main sources against a newer API to catch removed or changed API early.
+    // This is a source check only; it does not replace starting the plugin on a real server.
+    def newerApi = configurations.create('newerApi') {
+        canBeConsumed = false
+        attributes {
+            attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
+            attribute(Usage.USAGE_ATTRIBUTE, objects.named(Usage, Usage.JAVA_API))
+        }
+    }
+    dependencies.add(newerApi.name, "io.papermc.paper:paper-api:${newerPaperApiVersion}")
+
+    tasks.register('apiCompatibility', JavaCompile) {
+        description = 'Compiles the main sources against a newer Paper API.'
+        group = 'verification'
+        source = sourceSets.main.java
+        classpath = newerApi + configurations.compileClasspath.filter { !it.name.startsWith('paper-api') }
+        destinationDirectory = layout.buildDirectory.dir('compatibility')
+    }
+
+    tasks.named('check') {
+        dependsOn 'apiCompatibility'
+    }
+}

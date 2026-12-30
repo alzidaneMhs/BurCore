@@ -1,0 +1,3 @@
+rootProject.name = 'BurCore'
+
+include 'api', 'plugin', 'example'

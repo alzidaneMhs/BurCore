@@ -1,0 +1,27 @@
+plugins {
+    id 'maven-publish'
+}
+
+base {
+    archivesName = 'burcore-api'
+}
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+javadoc {
+    options.encoding = 'UTF-8'
+    options.addStringOption('Xdoclint:all,-missing', '-quiet')
+}
+
+// ./gradlew publishToMavenLocal makes io.github.azenenen:burcore-api available to the other plugins.
+publishing {
+    publications {
+        api(MavenPublication) {
+            artifactId = 'burcore-api'
+            from components.java
+        }
+    }
+}

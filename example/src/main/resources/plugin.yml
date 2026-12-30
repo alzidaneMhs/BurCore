@@ -1,0 +1,6 @@
+name: BurCoreExample
+version: '${version}'
+main: io.github.azenenen.burcore.example.ExamplePlugin
+api-version: '1.21.11'
+description: Shows how a plugin uses BurCore without needing it. Not for real servers.
+softdepend: [BurCore]
