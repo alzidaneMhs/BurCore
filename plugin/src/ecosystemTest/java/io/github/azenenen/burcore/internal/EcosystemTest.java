@@ -28,12 +28,16 @@ import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import org.bukkit.Material;
+import org.bukkit.damage.DamageSource;
+import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityDamageEvent.DamageCause;
 import org.bukkit.event.server.ServerLoadEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -209,6 +213,23 @@ class EcosystemTest extends BurCoreTestBase {
         melee(zombie(), victim, 6);
         assertEquals(Optional.empty(), hits.getFirst().path());
         assertEquals(Optional.of(BurKeys.parse("burpath:frost")), hits.getFirst().victimPath());
+        assertEquals(List.of(), errors);
+    }
+
+    /** Minecraft does not announce the stab of a spear like the blow of a sword. */
+    @Test
+    @SuppressWarnings("removal") // The only constructor for hits.
+    void theStabOfASpearNamesTheSpear() throws ReflectiveOperationException {
+        Plugin akashic = start("Akashic");
+        PlayerMock player = walking(start("BurPath"), "Attacker", "storm", 3);
+        player.getInventory().setItemInMainHand((ItemStack) ((Optional<?>) call(akashic, "createWeapon",
+                BurKeys.parse("akashic:skypiercer"))).orElseThrow());
+        List<DamageContext> hits = observe();
+        new EntityDamageByEntityEvent(player, zombie(), DamageCause.ENTITY_ATTACK, DamageSource.builder(DamageType.SPEAR)
+                .withCausingEntity(player).withDirectEntity(player).build(), 6).callEvent();
+        assertEquals(Optional.of(BurKeys.parse("akashic:skypiercer")), hits.getFirst().weapon());
+        assertTrue(hits.getFirst().tags().contains("swing"));
+        assertEquals(Optional.of(BurKeys.parse("burpath:storm")), hits.getFirst().path());
         assertEquals(List.of(), errors);
     }
 

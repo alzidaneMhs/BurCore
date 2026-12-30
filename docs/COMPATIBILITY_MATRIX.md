@@ -4,8 +4,12 @@
 |---|---|---|
 | Sources compile against the Paper API | yes | yes |
 | Automated tests on a simulated server | yes | no |
-| Started on a real Paper server | **no** | no |
+| Started on a real Paper server | yes, see below | no |
 | Started on a real Purpur server | **no** | no |
+
+On 2026-12-30 the owner started BurCore with BurPath, BurEnchant and Akashic on Paper 1.21.11. `/burcore status` showed all three as
+`AVAILABLE` and as contributors to damage, so the real class loader works. Which of the other steps at the end of this page were
+tried is not written down.
 
 BurCore only uses the Paper API, which Purpur includes. Servers older than 1.21.11 refuse to load it. BurEnchant and Akashic
 also run on older versions, just without BurCore. Folia is not supported.

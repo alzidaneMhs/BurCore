@@ -3,8 +3,8 @@
 Shared API for the Bur plugins on Paper and Purpur. It lets BurPath, BurEnchant, Akashic and future plugins find each
 other and change the same damage in a fixed order, without any of them needing the others.
 
-> **Status: complete first version, not yet run on a real server.** It is covered by automated tests on a simulated
-> server only. BurPath, BurEnchant and Akashic connect to it on their own. See
+> **Status: complete first version, hardly tried on a real server.** It is covered by automated tests on a simulated
+> server, and has been started on Paper 1.21.11 together with the other plugins. BurPath, BurEnchant and Akashic connect to it on their own. See
 > [compatibility](docs/COMPATIBILITY_MATRIX.md) for what was checked.
 
 - Finds Bur plugins, compares API versions, and gives out a service only while it can really be used.
