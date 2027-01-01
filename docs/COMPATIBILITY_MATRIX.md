@@ -25,7 +25,7 @@ themselves run without BurCore:
 | 1.0.0 | BurEnchant 0.1.0 | yes | Names the enchantments |
 | 1.0.0 | Akashic 0.1.0 | yes | Names the weapon |
 | 1.0.0 | All three together | yes | One hit with all of it, and the same damage with and without BurCore |
-| - | BurFinal | does not exist | - |
+| - | BurFinal 0.1.0 | not tested with its real jar | No. It only generates a world so far, so it shows as `SERVICE_MISSING` |
 
 For BurPath the part that asks the server about biomes and similar things is replaced, because the simulated server does not
 have them. The tests of BurPath do the same.
@@ -36,7 +36,7 @@ have them. The tests of BurPath do the same.
 |---|---|
 | BurCore alone | Simulated |
 | With each of BurPath, BurEnchant, Akashic | Simulated, real jars |
-| With BurFinal | Not possible yet |
+| With BurFinal | Only an empty plugin with its name. The real jar needs a real server, and has nothing to connect yet |
 | All together, one missing, one disabled | Simulated, real jars |
 | A bonus for blows next to Plaguebringer, which hurts every second | Simulated, real jar of BurEnchant |
 | Incompatible API version | Simulated, with a plugin made for the test |

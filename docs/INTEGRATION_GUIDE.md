@@ -23,6 +23,18 @@ plugin would never find BurCore. BurCore warns about such plugins.
 softdepend: [BurCore]
 ```
 
+A plugin with a `paper-plugin.yml`, like BurFinal, writes this instead. Paper ignores `softdepend` there, and without
+`join-classpath` the plugin cannot see the classes of BurCore. Not tested yet, because no plugin does it so far:
+
+```yaml
+dependencies:
+  server:
+    BurCore:
+      load: BEFORE
+      required: false
+      join-classpath: true
+```
+
 ## Keep it optional
 
 Mention classes of BurCore only in a class of your own that is loaded when BurCore is there:
@@ -97,7 +109,7 @@ that in their own listeners, as they do without BurCore, so installing it does n
 | Akashic | `AkashicApi` 1.0.0 | The weapon that hit | `WEAPON` |
 | BurEnchant | `BurEnchantApi` 1.0.0 | Its enchantments on that weapon that are turned on, if a player hits | `ENCHANTMENT` |
 | BurPath | `BurPathApi` 1.0.0 | Path and Tier of attacker and victim. Not in disabled worlds and without `burpath.use` | `PLAYER` |
-| BurFinal | Does not exist yet | - | - |
+| BurFinal | Nothing yet. Version 0.1.0 only generates a world | - | - |
 
 Good to know:
 

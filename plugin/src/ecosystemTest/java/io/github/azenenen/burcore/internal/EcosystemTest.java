@@ -95,6 +95,22 @@ class EcosystemTest extends BurCoreTestBase {
                 "Damage: Akashic (WEAPON), BurEnchant (ENCHANTMENT), BurPath (PLAYER)"), messages());
     }
 
+    /** BurFinal 0.1.0 only generates a world. Its jar needs a real server, so an empty plugin takes its place. */
+    @Test
+    void aBurFinalThatDoesNotUseBurCoreIsNoProblem() {
+        for (String name : List.of("BurEnchant", "Akashic", "BurPath")) {
+            start(name);
+        }
+        MockBukkit.createMockPlugin("BurFinal", "0.1.0");
+        new ServerLoadEvent(ServerLoadEvent.LoadType.STARTUP).callEvent();
+        assertTrue(messages().contains("BurFinal 0.1.0: SERVICE_MISSING - Runs, but has not announced an API to BurCore"),
+                messages().toString());
+        for (String name : List.of("BurEnchant", "Akashic", "BurPath")) {
+            assertEquals(IntegrationState.AVAILABLE, api.integrations().status(name).state());
+        }
+        assertEquals(List.of(), errors);
+    }
+
     /** The reason for "loadbefore" in plugin.yml. If this order changes, plugins check outdated damage. */
     @Test
     @SuppressWarnings("deprecation") // PluginMeta names it differently and MockBukkit does not have it.
