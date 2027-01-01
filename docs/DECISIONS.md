@@ -41,8 +41,8 @@ Where BurCore differs from its specification or where that left something open, 
 
 ## Left out of version 1
 
-- **Snapshots of bosses and encounters, and the ID of an encounter in the damage.** Nobody knows yet what an encounter of BurFinal
-  is. The ID of a boss is there, because the specification defines how it looks. The rest can be added in a minor version.
+- **Snapshots of bosses and encounters, and the ID of an encounter in the damage.** BurFinal offers both in its
+  own API, `BurFinalApi`, so BurCore does not need a second version of them. The ID of the boss is part of the damage.
 - **Weapon, enchantment and Path APIs in BurCore.** The plugins have their own. A second one would have to be kept the same.
 - **A command that reloads.** Two settings are not worth it.
 

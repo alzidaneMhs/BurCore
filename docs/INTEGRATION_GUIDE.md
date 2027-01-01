@@ -24,7 +24,7 @@ softdepend: [BurCore]
 ```
 
 A plugin with a `paper-plugin.yml`, like BurFinal, writes this instead. Paper ignores `softdepend` there, and without
-`join-classpath` the plugin cannot see the classes of BurCore. Not tested yet, because no plugin does it so far:
+`join-classpath` the plugin cannot see the classes of BurCore:
 
 ```yaml
 dependencies:
@@ -101,15 +101,16 @@ See [Damage](DAMAGE_PIPELINE.md) and `BurCoreHook` in the example.
 
 ## What the Bur plugins do
 
-Each has a class `BurCoreHook` that announces its API and describes hits. **None of them changes damage through BurCore:** they do
-that in their own listeners, as they do without BurCore, so installing it does not touch the balance.
+Each has a class `BurCoreHook` that announces its API and describes hits. **Only BurFinal changes damage through
+BurCore:** what protects a boss is a modifier, and BurFinal then leaves it out of its own calculation. The others do everything in
+their own listeners, as they do without BurCore.
 
 | Plugin | Announces | Describes | Stage |
 |---|---|---|---|
 | Akashic | `AkashicApi` 1.0.0 | The weapon that hit | `WEAPON` |
 | BurEnchant | `BurEnchantApi` 1.0.0 | Its enchantments on that weapon that are turned on, if a player hits | `ENCHANTMENT` |
 | BurPath | `BurPathApi` 1.0.0 | Path and Tier of attacker and victim. Not in disabled worlds and without `burpath.use` | `PLAYER` |
-| BurFinal | Nothing yet. Version 0.1.0 only generates a world | - | - |
+| BurFinal | `BurFinalApi` 1.0.0 | The boss that hits or is hit, and the kind of its skill | `TARGET` |
 
 Good to know:
 

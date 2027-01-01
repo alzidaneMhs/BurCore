@@ -95,7 +95,7 @@ class EcosystemTest extends BurCoreTestBase {
                 "Damage: Akashic (WEAPON), BurEnchant (ENCHANTMENT), BurPath (PLAYER)"), messages());
     }
 
-    /** BurFinal 0.1.0 only generates a world. Its jar needs a real server, so an empty plugin takes its place. */
+    /** As if its connection was not there. The tests of BurFinal itself run its real jar together with BurCore. */
     @Test
     void aBurFinalThatDoesNotUseBurCoreIsNoProblem() {
         for (String name : List.of("BurEnchant", "Akashic", "BurPath")) {
